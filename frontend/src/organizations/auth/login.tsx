@@ -20,6 +20,7 @@ type FieldErrors = Partial<Record<FieldName, string>>;
 export function OrganizationLogin() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
   const [touched, setTouched] = useState<Partial<Record<FieldName, boolean>>>({});
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -100,20 +101,38 @@ export function OrganizationLogin() {
           value={password}
           error={touched.password ? (errors.password ?? null) : null}
           disabled={loading}
-          labelAside={
-            <Link
-              to="/organization/forgot-password"
-              className="rounded-sm text-[13px] font-semibold text-oxford underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxford/40 focus-visible:ring-offset-2"
-            >
-              Forgot password?
-            </Link>
-          }
           onChange={(event) => {
             setPassword(event.target.value);
             setSubmitError(null);
           }}
           onBlur={() => markTouched('password')}
         />
+
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <input
+              id="organization-remember-me"
+              name="rememberMe"
+              type="checkbox"
+              checked={rememberMe}
+              disabled={loading}
+              onChange={(event) => setRememberMe(event.target.checked)}
+              className="h-4 w-4 shrink-0 cursor-pointer rounded border-inputborder accent-oxford focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxford/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed"
+            />
+            <label
+              htmlFor="organization-remember-me"
+              className="cursor-pointer text-[13px] font-medium text-ink"
+            >
+              Remember me
+            </label>
+          </div>
+          <Link
+            to="/organization/forgot-password"
+            className="rounded-sm text-[13px] font-semibold text-oxford underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxford/40 focus-visible:ring-offset-2"
+          >
+            Forgot password?
+          </Link>
+        </div>
 
         <PrimaryButton
           type="submit"

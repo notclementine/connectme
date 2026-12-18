@@ -1,5 +1,13 @@
-import { useEffect } from 'react';
 import { useRoute } from './router';
+import BuiltForBothSides from './components/landing/BuiltForBothSides';
+import CtaBanner from './components/landing/CtaBanner';
+import FeatureStrip from './components/landing/FeatureStrip';
+import Footer from './components/landing/Footer';
+import Header from './components/landing/Header';
+import Hero from './components/landing/Hero';
+import HowItWorks from './components/landing/HowItWorks';
+import Opportunities from './components/landing/Opportunities';
+import PlatformSection from './components/landing/PlatformSection';
 import { OrganizationForgotPassword } from './organizations/auth/forgot-password';
 import { OrganizationVerifyEmail } from './organizations/auth/email-verification';
 import { OrganizationLogin } from './organizations/auth/login';
@@ -8,17 +16,26 @@ import { OrganizationTerms } from './organizations/auth/terms';
 import { OrganizationPrivacyPolicy } from './organizations/auth/privacy-policy';
 import { InfoPage } from './components/auth/InfoPage';
 
-const DEFAULT_ROUTE = '/organization/forgot-password';
+function LandingPage() {
+  return (
+    <div className="min-h-screen bg-white font-sans text-navy antialiased">
+      <Header />
+      <main>
+        <Hero />
+        <FeatureStrip />
+        <PlatformSection />
+        <HowItWorks />
+        <Opportunities />
+        <BuiltForBothSides />
+        <CtaBanner />
+      </main>
+      <Footer />
+    </div>
+  );
+}
 
 export default function App() {
   const path = useRoute();
-
-  useEffect(() => {
-    if (path === '/' || path === '') {
-      window.history.replaceState({}, '', DEFAULT_ROUTE);
-      window.dispatchEvent(new PopStateEvent('popstate'));
-    }
-  }, [path]);
 
   switch (path) {
     case '/organization/forgot-password':
@@ -42,6 +59,6 @@ export default function App() {
         />
       );
     default:
-      return <OrganizationForgotPassword />;
+      return <LandingPage />;
   }
 }

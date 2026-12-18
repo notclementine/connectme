@@ -15,7 +15,7 @@ import { NIGERIA_STATES, getCitiesForState } from '../../data/nigeriaLocations';
 import { registerOrganization } from '../../services/authMock';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_PATTERN = /^0\d{10}$/;
+const PHONE_PATTERN = /^\d{10}$/;
 const PASSWORD_MIN_LENGTH = 8;
 
 type Step = 1 | 2;
@@ -53,7 +53,7 @@ export function OrganizationRegister() {
   if (!email.trim()) stepOneErrors.email = 'Enter your organization email address.';
   else if (!EMAIL_PATTERN.test(email.trim())) stepOneErrors.email = 'Enter a valid organization email address.';
   if (!phone.trim()) stepOneErrors.phone = 'Enter your organization phone number.';
-  else if (!PHONE_PATTERN.test(phone)) stepOneErrors.phone = 'Enter a valid 11-digit phone number.';
+  else if (!PHONE_PATTERN.test(phone)) stepOneErrors.phone = 'Enter a valid 10-digit phone number after +234.';
   if (!stateName) stepOneErrors.state = 'Select your state.';
   if (!city) stepOneErrors.city = 'Select your city.';
   if (!address.trim()) stepOneErrors.address = 'Enter your organization address.';
@@ -65,6 +65,9 @@ export function OrganizationRegister() {
   }
   if (!confirmPassword) stepTwoErrors.confirm = 'Confirm your password.';
   else if (confirmPassword !== password) stepTwoErrors.confirm = 'The passwords do not match.';
+  if (!termsAccepted) {
+    stepTwoErrors.terms = 'You must accept the Terms and Conditions and Privacy Policy to register.';
+  }
 
   const isStepOneValid = Object.keys(stepOneErrors).length === 0;
   const isStepTwoValid = Object.keys(stepTwoErrors).length === 0;
@@ -189,15 +192,17 @@ export function OrganizationRegister() {
             name="phone"
             type="tel"
             label="Organization phone number"
-            placeholder="08012345678"
+            placeholder="9025968416"
             icon={Phone}
+            prefix="+234"
             autoComplete="tel"
             inputMode="numeric"
+            maxLength={10}
             value={phone}
             error={errorFor('phone', stepOneErrors)}
             disabled={loading}
             onChange={(event) => {
-              setPhone(event.target.value.replace(/\D/g, '').slice(0, 11));
+              setPhone(event.target.value.replace(/\D/g, '').slice(0, 10));
               setSubmitError(null);
             }}
             onBlur={() => markTouched('phone')}
@@ -317,6 +322,7 @@ export function OrganizationRegister() {
                   disabled={loading}
                   onChange={(event) => {
                     setTermsAccepted(event.target.checked);
+                    markTouched('terms');
                     setSubmitError(null);
                   }}
                   aria-invalid={errorFor('terms', stepTwoErrors) ? true : undefined}
